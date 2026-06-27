@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sales Navigator Export</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Sales Nav Export</h1>
+        <p class="subtitle">Export people search results to CSV</p>
+      </header>
+
+      <div id="alert" class="alert hidden" role="alert"></div>
+
+      <section id="page-status" class="status-card">
+        <p id="page-status-text">Checking page…</p>
+      </section>
+
+      <section class="form">
+        <label for="search-label">Search label (optional)</label>
+        <input
+          id="search-label"
+          type="text"
+          placeholder="e.g. enterprise-q2"
+          maxlength="60"
+        />
+
+        <label for="max-pages">Max pages</label>
+        <input id="max-pages" type="number" min="1" max="100" value="30" />
+        <p class="hint">30 pages ≈ 750 leads. Default covers 553 leads (~23 pages).</p>
+      </section>
+
+      <section id="progress-section" class="progress-section hidden">
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <p id="progress-text" class="progress-text"></p>
+      </section>
+
+      <section id="meet-alfred-section" class="meet-alfred-section">
+        <p class="hint warn-hint">
+          Meet Alfred export resolves public <code>linkedin.com/in/</code> URLs (~2–4 sec per lead).
+          For 553 leads, expect ~25–40 minutes. Keep this tab open.
+        </p>
+        <section id="meet-alfred-progress-section" class="progress-section hidden">
+          <div class="progress-bar meet-alfred">
+            <div id="meet-alfred-progress-fill" class="progress-fill"></div>
+          </div>
+          <p id="meet-alfred-progress-text" class="progress-text"></p>
+        </section>
+      </section>
+
+      <section class="actions">
+        <button id="export-btn" class="btn primary" type="button">Export CSV</button>
+        <button id="meet-alfred-btn" class="btn secondary" type="button">Export for Meet Alfred</button>
+        <button id="cancel-btn" class="btn secondary hidden" type="button">Cancel</button>
+        <button id="meet-alfred-cancel-btn" class="btn secondary hidden" type="button">Cancel Meet Alfred</button>
+        <button id="resume-btn" class="btn secondary hidden" type="button">Resume export</button>
+        <button id="meet-alfred-resume-btn" class="btn secondary hidden" type="button">Resume Meet Alfred</button>
+        <button id="partial-btn" class="btn secondary hidden" type="button">Download partial CSV</button>
+        <button id="meet-alfred-partial-btn" class="btn secondary hidden" type="button">Download partial Meet Alfred CSV</button>
+      </section>
+    </main>
+    <script type="module" src="popup.ts"></script>
+  </body>
+</html>

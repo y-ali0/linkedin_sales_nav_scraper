@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Build output (vite → extension/dist)
+dist/
+
+# TypeScript
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+*.swp
+*.swo
+*~
+
+# Chrome extension packaging
+*.crx
+*.pem
+
+# Exported CSVs (if saved into the project folder)
+sales-nav-*.csv
+meetalfred-*.csv
+merged*.csv
+
+# Test / tooling
+coverage/
+.cache/
